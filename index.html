@@ -96,11 +96,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}#toast{bottom:calc(20px + env(sa
 <section><h2>Coming up</h2><ul id="soon"></ul></section>
 <p class="soft" id="stamp"></p>
 </aside></div>
-<div class="band"><div class="wrap cols">
+<div class="band"><div class="wrap">
 <section><div class="row"><h2>Date ideas</h2></div>
 <ul id="ideas"></ul></section>
-<section><h2>Rewards</h2>
-<ul id="rews"></ul></section>
 </div></div>
 <div class="wrap" style="padding-block:36px"><h2>Mission log</h2><ul id="log"></ul></div>
 
@@ -205,7 +203,6 @@ function render(){
   $('blade').style.width=(n?Math.max(3,(tot-RANKS[r][0])/(n[0]-RANKS[r][0])*100):100)+'%';
   $('rank').textContent=n?`${RANKS[r][1]} team. ${n[0]-tot} more earned to reach ${n[1]}.`:'Grand Master team. The highest rank there is.';
   $('ideas').innerHTML=list('ideas').sort((x,y)=>(y.at||0)-(x.at||0)).map(i=>`<li class="row"><span class="t"><b>${esc(i.title)}</b><span class="soft">${kind(i.kind)[0]}, ${kind(i.kind)[1]} points</span></span></li>`).join('')||'<li class="soft">Your list is empty.</li>';
-  $('rews').innerHTML=(list('rewards').sort((x,y)=>x.cost-y.cost).map(w=>`<li class="row"><span class="t"><b>${esc(w.title)}</b><span class="soft">${esc(w.cost)} points${b<w.cost?', '+(w.cost-b)+' to go':', ready to claim'}</span></span></li>`).join('')||'<li class="soft">No rewards yet.</li>')+list('claims').sort((x,y)=>y.at-x.at).map(w=>`<li class="row"><span class="t"><b>${esc(w.title)}</b><span class="soft">Claimed for ${esc(w.cost)} points</span></span></li>`).join('');
   $('log').innerHTML=ps.filter(p=>p.done).reverse().map(p=>li(p,`. ${worth(p)} points`)).join('')||'<li class="soft">Dates you complete are kept here.</li>';
   if($('dday').open)dayBody();
 }
