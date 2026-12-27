@@ -91,7 +91,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}#toast{bottom:calc(20px + env(sa
 <div class="row key"><span><i class="s"></i>Both free</span><span><i class="a"></i><span id="ka"></span></span><span><i class="b"></i><span id="kb"></span></span><span><i class="q"></i>Shifts not entered</span></div>
 <p id="note"></p>
 </main><aside>
-<section><h2>Team points</h2><p class="big" id="pts">0</p><div class="blade"><i id="blade" style="width:0"></i></div><p id="rank" class="soft"></p><p class="soft" style="margin-top:8px">Night in 10, going out 20, somewhere new 30. Add 10 when you both rate it.</p></section>
+<section><h2>Team points</h2><p class="big" id="pts">0</p><div class="blade"><i id="blade" style="width:0"></i></div><p id="rank" class="soft"></p><p class="soft" style="margin-top:8px">Going out 20, somewhere new 30. Add 10 when you both rate it.</p></section>
 <section><h2>This month</h2><p id="used" style="margin-top:8px"></p></section>
 <section><h2>Coming up</h2><ul id="soon"></ul></section>
 <p class="soft" id="stamp"></p>
@@ -109,7 +109,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}#toast{bottom:calc(20px + env(sa
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const K={in:['Night in',10],out:['Going out',20],new:['Somewhere new',30]},kind=k=>K[k]||K.out;
+const K={out:['Going out',20],new:['Somewhere new',30]},kind=k=>K[k]||K.out;
 const RANKS=[[0,'Youngling'],[50,'Padawan'],[150,'Jedi Knight'],[400,'Jedi Master'],[800,'Grand Master']];
 const COLS=['settings','months','shifts','plans','ratings','ideas','rewards','claims','themes'];
 const S=Object.fromEntries(COLS.map(c=>[c,{}]));
