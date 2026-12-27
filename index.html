@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Twin Suns</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c5560">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Twin Suns">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f2a30;--deep:#0a1f24;--lift:#1a3d44;--line:#35606a;--ink:#f7ead6;--soft:#b9cbc6;--sand:#f3c98b;--dark:#23180f;--coral:#ff8462;--a:#62b6ff;--b:#6fe08a;--saber:#62b6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Barlow,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:24px}h3{font-size:18px}p{margin:0}
+.wrap{max-width:1120px;margin:auto;padding-inline:16px}
+header{position:relative;background:#1c5560;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;padding-block:28px 0;height:clamp(300px,27vw,360px)}#line{min-height:0;font:600 18px/1.3 "Chakra Petch",sans-serif}
+header p{max-width:17em;font-weight:500;margin-top:8px;font-size:17px;min-height:3em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--lift);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--sand)}button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--sand);color:var(--dark);border-color:var(--sand)}
+button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;font-size:16px;background:var(--deep);border:1px solid var(--line);border-radius:8px}
+label{display:block;font-weight:600;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.push{margin-left:auto}
+.main{display:grid;gap:32px;padding-block:24px 40px}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+#dow,#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#dow{margin-top:16px;text-align:center;color:var(--soft);font-size:14px}
+#grid{margin-top:4px}
+#grid button{position:relative;min-height:clamp(62px,10vw,88px);padding:6px 4px 14px;border:0;border-radius:8px;background:var(--deep);color:var(--soft);display:flex;flex-direction:column;align-items:center;font-size:17px;line-height:1.2}
+#grid button.both{background:var(--sand);color:var(--dark)}
+#grid button.diff{outline:3px dashed var(--ink);outline-offset:-3px}#grid em{position:absolute;top:3px;right:5px;font-size:13px;font-style:normal;color:var(--coral)}#grid .both em{color:var(--dark)}
+#edit label{margin:0;display:flex;gap:10px;align-items:center;flex-basis:100%;min-height:44px}#edit input{width:22px;min-height:22px;accent-color:var(--sand)}
+#grid button.today{box-shadow:inset 0 0 0 3px var(--coral)}
+#grid button:hover{filter:brightness(1.12)}
+#grid small{max-width:100%;margin-top:4px;padding:1px 6px;border-radius:9px;background:var(--coral);color:var(--dark);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sab{position:absolute;bottom:5px;left:6px;right:6px;display:flex;gap:4px}
+.sab i{flex:1;height:4px;border-radius:2px}i.a{background:var(--a)}i.b{background:var(--b)}i.q{border:1px dashed var(--soft);background:none}
+.key{margin-top:12px;font-size:14px;color:var(--soft);gap:6px 18px}
+.key i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}.key i.s{background:var(--sand);height:14px;width:14px}
+#note{margin-top:16px;padding:12px 16px;background:var(--lift);border-radius:8px}
+#note:empty,#edit[hidden]{display:none}
+#edit{margin-top:16px;padding:16px;background:var(--lift);border-radius:8px}
+#edit p{flex-basis:100%}
+aside{display:grid;gap:24px;align-content:start}
+.big{font:700 40px/1.1 "Chakra Petch",sans-serif;color:var(--sand)}
+.blade{height:14px;margin:12px 0 6px;border-radius:0 7px 7px 0;background:var(--deep);border-left:34px solid #8b9896}
+.blade i{display:block;height:100%;border-radius:0 7px 7px 0;background:linear-gradient(var(--saber),#fff 45%,var(--saber));box-shadow:0 0 12px var(--saber)}
+.soft{color:var(--soft)}
+.band{background:var(--deep);padding-block:36px}.cols{display:grid;gap:36px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+ul{list-style:none;margin:12px 0 0;padding:0}li{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+li .t{flex:1 1 150px}li b{display:block}li button{padding-inline:12px}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) 116px auto;gap:8px;margin-top:12px}
+dialog{width:min(520px,calc(100vw - 24px));max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px}
+dialog::backdrop{background:#061316cc}
+.star button{min-width:40px;padding:4px;border:0;background:none;color:var(--line);font-size:24px}.star button.on{color:var(--sand)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--dark);padding:8px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;border:0;margin:0;inset-block-start:auto}
+#undo{color:var(--ink)}
+#toast:not(:popover-open){display:none}
+@media(max-width:420px){form.add{grid-template-columns:minmax(0,1fr) auto}form.add input:first-child{grid-column:1/-1}}
+@media(max-width:700px){header .wrap{height:400px;padding-top:20px}header p{max-width:none}header svg{top:auto;bottom:0;height:240px}}
+header{padding-top:env(safe-area-inset-top)}
+body{padding-bottom:env(safe-area-inset-bottom)}#toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;overflow:auto;background:radial-gradient(circle at 34% 20%,#ffe9bd 0 58px,transparent 59px),radial-gradient(circle at 70% 29%,#ff9a6e 0 38px,transparent 39px),linear-gradient(#1c5560,#d98d68 60%,#7a4740 60.2%,#0f2a30)}
+#gate form{width:min(360px,100%);margin-top:22vh;padding:24px;border-radius:14px;background:#0f2a30}
+#gate p{margin-top:8px}#gate button{width:100%;margin-top:16px}#gmsg{min-height:1.5em;color:#ffb59f}
+.locked{overflow:hidden}.locked>:not(#gate):not(script){visibility:hidden}[hidden]{display:none!important}
+.user{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0}
+</style></head><body class="locked">
+<div id="gate"><form id="gform"><h1>Twin Suns</h1><p id="ginfo">Opening…</p>
+<div id="gfields" hidden><label for="gkey">Private link</label><input id="gkey" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button class="go">Open the calendar</button></div><p id="gmsg" role="alert"></p></form></div>
+<header>
+<svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+<div class="wrap"><h1>Twin Suns</h1><p id="line"></p><p id="next">Opening the calendar…</p></div>
+</header>
+<div class="wrap main"><main>
+<div class="row"><button id="prev" aria-label="Previous month">‹</button><h2 id="month"></h2><button id="fwd" aria-label="Next month">›</button><button id="now">Today</button></div>
+<div id="dow"></div><div id="grid"></div>
+<div class="row key"><span><i class="s"></i>Both free</span><span><i class="a"></i><span id="ka"></span></span><span><i class="b"></i><span id="kb"></span></span><span><i class="q"></i>Shifts not entered</span></div>
+<p id="note"></p>
+</main><aside>
+<section><h2>Team points</h2><p class="big" id="pts">0</p><div class="blade"><i id="blade" style="width:0"></i></div><p id="rank" class="soft"></p><p class="soft" style="margin-top:8px">Night in 10, going out 20, somewhere new 30. Add 10 when you both rate it.</p></section>
+<section><h2>This month</h2><p id="used" style="margin-top:8px"></p></section>
+<section><h2>Coming up</h2><ul id="soon"></ul></section>
+<p class="soft" id="stamp"></p>
+</aside></div>
+<div class="band"><div class="wrap cols">
+<section><div class="row"><h2>Date ideas</h2><button id="lucky" class="push">Surprise us</button></div>
+<ul id="ideas"></ul></section>
+<section><h2>Rewards</h2>
+<ul id="rews"></ul></section>
+</div></div>
+<div class="wrap" style="padding-block:36px"><h2>Mission log</h2><ul id="log"></ul></div>
+
+<dialog id="dday" aria-labelledby="dtitle"><div class="row"><h2 id="dtitle"></h2><button class="push" data-close>Close</button></div><div id="dbody"></div></dialog>
+<div id="toast" popover="manual" role="status"><span id="tmsg"></span></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const K={in:['Night in',10],out:['Going out',20],new:['Somewhere new',30]},kind=k=>K[k]||K.out;
+const RANKS=[[0,'Youngling'],[50,'Padawan'],[150,'Jedi Knight'],[400,'Jedi Master'],[800,'Grand Master']];
+const COLS=['settings','months','shifts','plans','ratings','ideas','rewards','claims','themes'];
+const S=Object.fromEntries(COLS.map(c=>[c,{}]));
+let ym='',day='',moved=false,tt;
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const D=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)},today=()=>iso(new Date());
+const plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const num=s=>{const[y,m,d]=s.split('-');return Date.UTC(+y,m-1,+d)/864e5};
+const fmt=(s,o={weekday:'short',month:'short',day:'numeric'})=>D(s).toLocaleDateString('en-US',o);
+const cfg=()=>({a:'Pilot 1',b:'Pilot 2',anchor:'',...S.settings.main});
+const list=c=>Object.entries(S[c]).map(([id,v])=>({id,...v}));
+const base=(w,s)=>w=='a'?!cfg().anchor?'unknown':((((num(s)-num(cfg().anchor))%14)+14)%14<7?'work':'off'):S.months[s.slice(0,7)]?.b?'off':'unknown';
+const st=(w,s)=>S.shifts[w+'-'+s]?.s||base(w,s);
+const both=s=>st('a',s)=='off'&&st('b',s)=='off';
+const byDate=(x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||''));
+const plans=()=>list('plans').filter(p=>/^\d{4}-\d\d-\d\d$/.test(p.date)).sort(byDate);
+const rate=(id,w)=>S.ratings[id+'-'+w]?.stars||0;
+const worth=p=>kind(p.kind)[1]+(rate(p.id,'a')&&rate(p.id,'b')?10:0);
+const days=m=>{const[y,n]=m.split('-');return Array.from({length:new Date(+y,+n,0).getDate()},(_,i)=>m+'-'+pad(i+1))};
+const shift=(m,n)=>iso(new Date(+m.slice(0,4),+m.slice(5)-1+n,1)).slice(0,7);
+const mname=(m,o={month:'long',year:'numeric'})=>fmt(m+'-01',o);
+const clock=t=>{if(!t)return'';const[h,m]=t.split(':');return(h%12||12)+':'+m+(h<12?' am':' pm')};
+const total=()=>plans().filter(p=>p.done).reduce((n,p)=>n+worth(p),0);
+const bal=()=>total()-list('claims').reduce((n,c)=>n+(+c.cost||0),0);
+
+// Theme art. Every scene is drawn on a 1200 x 300 stage with its subject near x=950, so phones crop to it.
+const mir=s=>s+`<g transform="matrix(-1 0 0 1 1900 0)">${s}</g>`;
+const stars=n=>Array.from({length:n},(_,i)=>`<circle cx="${(i*397+53)%1200}" cy="${(i*131+17)%250}" r="${i%5?1.1:2}" fill="#fff" opacity="${.35+i%4*.18}"/>`).join('');
+const land=(d,c)=>`<path d="${d}V300H0Z" fill="${c}"/>`;
+const saber=(x,y,a,c,len=230)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-9 -38V${-38-len}a9 9 0 0 1 18 0V-38Z" fill="${c}" opacity=".35"/><path d="M-5 -38V${-38-len}a5 5 0 0 1 10 0V-38Z" fill="${c}"/><path d="M-2 -38V${-38-len}a2 2 0 0 1 4 0V-38Z" fill="#fff"/><path d="M-8 -38h16v52h-16Z" fill="#aeb6bc"/><path d="M2 -38h6v52h-6Z" fill="#6f7a82"/><path d="M-10 -38h20v7h-20ZM-9 -14h18v4h-18ZM-9 -6h18v4h-18ZM-9 2h18v4h-18Z" fill="#2b3035"/><circle cx="-3" cy="-22" r="3" fill="#d9483b"/></g>`;
+const xwing=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><g stroke="#d5d9dc" stroke-width="9"><path d="M-88 -42L88 42M-88 42L88 -42"/></g><g stroke="#c8402f" stroke-width="9"><path d="M-66 -31.500L-50 -24M66 31.500L50 24M-66 31.500L-50 24M66 -31.500L50 -24"/></g><g fill="#8e979d"><circle cx="-88" cy="-42" r="6"/><circle cx="88" cy="-42" r="6"/><circle cx="-88" cy="42" r="6"/><circle cx="88" cy="42" r="6"/></g><g fill="#5b646b"><circle cx="-30" cy="-15" r="14"/><circle cx="30" cy="-15" r="14"/><circle cx="-30" cy="15" r="14"/><circle cx="30" cy="15" r="14"/></g><g fill="#ff9a86"><circle cx="-30" cy="-15" r="8"/><circle cx="30" cy="-15" r="8"/><circle cx="-30" cy="15" r="8"/><circle cx="30" cy="15" r="8"/></g><path d="M-20 -8L-10 -22H10L20 -8V10L10 20H-10L-20 10Z" fill="#eceff1"/><path d="M-9 -18H9L13 -5H-13Z" fill="#26323a"/></g>`;
+// sky: top, bottom. c: page, deep, raised, line, soft text, free day, accent, team saber.
+const T={
+hoth:{n:'Hoth',l:'Bundle up. Echo Base is cold in January.',sky:['#2d5f80','#c3dce8'],c:['#14303f','#0c212d','#1e4356','#3d6b82','#bcd2dc','#cfeaf6','#ff9b6a','#62b6ff'],
+ art:()=>land('M0 210Q240 150 520 200T1200 170','#9fc1d1')+`<g transform="translate(62 0)"><g fill="#5f7480"><path d="M846 150h16l8 58-10 54h-16l8-54ZM996 150h16l10 58-8 54h-16l6-54Z"/></g><path d="M812 62L838 44H1024L1050 66V140L1026 160H836L812 140Z" fill="#a9b8c0"/><path d="M812 112H1050V140L1026 160H836L812 140Z" fill="#7f919b"/><path d="M838 44H1024L1034 53H826Z" fill="#dfe8ec"/><path d="M862 70v68M912 70v68M962 70v68M1008 70v68" stroke="#6b7d87" stroke-width="4"/><path d="M776 80h40v36h-40Z" fill="#677a84"/><path d="M700 72L722 58H778V124H722L700 108Z" fill="#a9b8c0"/><path d="M700 92H778V124H722L700 108Z" fill="#7f919b"/><path d="M700 80h34v10h-34Z" fill="#c43c2c"/><path d="M676 112h40v6h-40Z" fill="#4b5b64"/><g fill="#8fa1ab"><path d="M880 154h22l6 54-6 58h-20l-4-58ZM1026 154h20l12 54-6 58h-20l2-58Z"/></g><g fill="#5f7480"><circle cx="892" cy="208" r="13"/><circle cx="1044" cy="208" r="13"/><path d="M872 262h42l8 14h-58ZM1022 262h40l8 14h-58ZM836 258h30l6 12h-42ZM988 258h30l6 12h-42Z"/></g></g>`+land('M0 262Q300 220 640 262T1200 252','#e6f1f5')+land('M0 284Q360 262 720 282T1200 276','#14303f')},
+falcon:{n:'Millennium Falcon',l:'Punch it. Two seats in the cockpit, no other plans needed.',sky:['#0c1a3a','#24508a'],c:['#101f3d','#0a152b','#1b3158','#38558a','#b9c6de','#cfe4ff','#ffb45e','#8ad2ff'],
+ art:()=>`<g stroke="#bfe2ff" stroke-linecap="round">${Array.from({length:46},(_,i)=>{const a=i*2.399,r=150+i*37%170,q=r+60+i*53%210,x=950,y=140;return`<path d="M${(x+r*Math.cos(a)).toFixed()} ${(y+r*Math.sin(a)*.7).toFixed()}L${(x+q*Math.cos(a)).toFixed()} ${(y+q*Math.sin(a)*.7).toFixed()}" stroke-width="${1+i%3}" opacity="${.3+i%4*.17}"/>`}).join('')}</g><g transform="translate(950 160) rotate(-24) scale(.9)"><path d="M-62 76A98 98 0 0 0 62 76L56 90A110 110 0 0 1 -56 90Z" fill="#8fe0ff"/><path d="M-66 -52L-42 -140H-22L-14 -76H14L22 -140H42L66 -52Z" fill="#c3c8cb"/><path d="M14 -76L22 -140H42L66 -52Z" fill="#969ea4"/><circle r="90" fill="#c3c8cb"/><path d="M0 -90A90 90 0 0 1 0 90Z" fill="#a8afb4"/><path d="M58 -40L104 -74L116 -58L78 -20Z" fill="#969ea4"/><path d="M100 -78L122 -100Q138 -92 134 -76L114 -56Z" fill="#d6dadc"/><path d="M116 -92L124 -98Q133 -92 131 -82L124 -76Z" fill="#22303c"/><path d="M-96 -14h16v28h-16ZM80 -4h16v28h-16Z" fill="#858e94"/><g stroke="#7e878d" stroke-width="3" fill="none"><circle r="62"/><path d="M0 -90V-26M0 26V90M-90 0H-26M26 0H90M-64 -64L-44 -44M44 44L64 64M-64 64L-44 44"/></g><circle r="25" fill="#7e878d"/><circle r="15" fill="#4e585f"/><g fill="#5a646b"><circle cx="-26" cy="58" r="8"/><circle cx="0" cy="64" r="8"/><circle cx="26" cy="58" r="8"/></g><circle cx="-46" cy="-34" r="20" fill="#e4e7e8"/><circle cx="-46" cy="-34" r="8" fill="#969ea4"/><path d="M-36 -120h10v18h-10ZM-30 28h22v10h-22Z" fill="#a8483a"/></g>`+land('M0 288Q600 270 1200 286','#101f3d')},
+grogu:{n:'Grogu',l:'Snacks first. Then adventure.',sky:['#2f5a4d','#c9c98e'],c:['#1b352e','#11251f','#28493f','#4a7365','#bfd0c4','#dbe7a0','#ffa66b','#8df09a'],
+ art:()=>land('M0 220Q300 170 620 214T1200 190','#7f9464')+land('M0 254Q340 214 700 250T1200 236','#4d6b4e')+`<ellipse cx="950" cy="284" rx="112" ry="10" fill="#12261f" opacity=".6"/>`+mir('<path d="M900 120Q846 74 778 92Q800 146 900 156Z" fill="#8fae6d"/><path d="M892 126Q848 98 806 103Q828 134 892 146Z" fill="#d9a98d"/>')+`<path d="M884 214Q890 166 950 166T1016 214Z" fill="#a98a63"/><path d="M890 128C890 84 920 66 950 66S1010 84 1010 128S984 184 950 184S890 172 890 128Z" fill="#9cbb78"/><path d="M950 66C980 66 1010 84 1010 128S984 184 950 184Q990 160 984 118T950 66Z" fill="#83a262"/>`+mir('<ellipse cx="921" cy="128" rx="16" ry="18" fill="#17140f"/><circle cx="916" cy="121" r="5" fill="#fff"/><circle cx="926" cy="136" r="2.500" fill="#fff" opacity=".7"/><path d="M906 104Q920 96 934 104" stroke="#6f8b52" stroke-width="3" fill="none"/>')+`<path d="M944 146Q950 151 956 146M936 162Q950 169 964 162" stroke="#55703f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M878 196Q914 178 950 194T1022 196L1014 224H886Z" fill="#c9ab80"/><path d="M842 206H1058Q1056 272 950 276T842 206Z" fill="#c8cfcc"/><path d="M950 276Q1056 272 1058 206H1010Q1010 262 950 276Z" fill="#8f9b97"/><path d="M836 200H1064V212H836Z" fill="#eef1ef"/><circle cx="902" cy="238" r="7" fill="#5a6965"/><path d="M924 234h52v8h-52Z" fill="#5a6965"/>`+land('M0 288Q360 270 720 290T1200 284','#1b352e')},
+r2d2:{n:'R2-D2',l:'Beep boop. That means go outside.',sky:['#1f4e94','#d8a878'],c:['#142c52','#0d1f3b','#1f3e6e','#3f639c','#bccbe2','#f2dcb8','#ff8c6b','#5fb0ff'],
+ art:()=>`<circle cx="1110" cy="96" r="38" fill="#ffe6bb"/>`+land('M0 226Q260 176 600 216T1200 196','#c08a60')+land('M0 262Q340 222 720 252T1200 244','#96653f')+`<ellipse cx="950" cy="284" rx="120" ry="9" fill="#3a2a22" opacity=".5"/>`+mir('<path d="M862 122Q862 106 878 106H892V166H884L880 252H862L858 166Z" fill="#e4eaef"/><path d="M866 128h16v32h-16Z" fill="#2f63b5"/><path d="M846 252H890L896 280H838Z" fill="#cfd7dd"/><path d="M850 262h34v8h-34Z" fill="#2f63b5"/>')+`<path d="M932 246H968L978 280H922Z" fill="#b8c2c9"/><rect x="890" y="100" width="120" height="150" rx="8" fill="#f4f7f9"/><path d="M982 100H1002Q1010 100 1010 108V242Q1010 250 1002 250H982Z" fill="#cfd8de"/><path d="M890 100A60 66 0 0 1 1010 100Z" fill="#d3dce2"/><path d="M968 38A60 66 0 0 1 1010 100H986Q988 62 968 38Z" fill="#a9b6bf"/><path d="M890 96H1010V106H890Z" fill="#8c9aa4"/><g fill="#2f63b5"><path d="M924 52Q950 40 976 52L980 86H920Z"/><path d="M898 72L912 58V88H894ZM988 58L1002 74L1006 88H988Z"/><path d="M906 118h88v14h-88ZM906 138h38v10h-38ZM956 138h38v10h-38ZM906 190h14v44h-14ZM980 190h14v44h-14Z"/></g><circle cx="950" cy="66" r="13" fill="#10151a"/><circle cx="946" cy="61" r="4" fill="#dff2ff"/><circle cx="972" cy="80" r="5" fill="#e4452f"/><path d="M928 156h44v34h-44ZM930 200h40v36h-40Z" fill="#dce4e9" stroke="#93a2ac" stroke-width="3"/><path d="M936 164h28M936 172h28M936 180h28" stroke="#2f63b5" stroke-width="3"/>`+land('M0 288Q360 268 720 288T1200 284','#142c52')},
+sabers:{n:'Lightsabers',l:'May the Force be with your plans.',sky:['#121a33','#33406e'],c:['#182040','#0f152c','#252f5a','#48568f','#c0c7e0','#ffe08a','#ff8a8a','#7cf29a'],
+ art:()=>stars(70)+saber(872,268,-52,'#4aa8ff',175)+saber(1028,268,52,'#ff4b4b',175)+saber(914,262,-19,'#57e36f',190)+saber(986,262,19,'#b878ff',190)+land('M0 288Q600 268 1200 288','#182040')},
+suns:{n:'Twin suns of Tatooine',l:'Two suns, one sunset.',sky:['#1c5560','#f3b57c'],c:['#0f2a30','#0a1f24','#1a3d44','#35606a','#b9cbc6','#f3c98b','#ff8462','#62b6ff'],
+ art:()=>`<circle cx="940" cy="122" r="52" fill="#ffe9bd"/><circle cx="1062" cy="168" r="35" fill="#ff9a6e"/>`+land('M0 226Q220 176 470 216T900 204T1200 222','#b3674f')+land('M0 252Q300 206 640 244T1200 236','#7a4740')+`<g fill="#2d2a2e"><path d="M742 248a48 40 0 0 1 96 0ZM828 250a24 19 0 0 1 48 0ZM700 250v-66h5v66zM692 196h21v5h-21zM695 208h15v4h-15z"/></g><path d="M838 248a48 40 0 0 0-42-39.700q28 10 30 39.700Z" fill="#e79a6c"/><path d="M782 248v-15a8 8 0 0 1 16 0v15Z" fill="#f3c98b"/>`+land('M0 278Q260 238 600 262T1200 256','#0f2a30')},
+ahsoka:{n:'Ahsoka Tano',l:'Two sabers, no fear. Make a plan.',sky:['#233a5e','#d98a5e'],c:['#1f2d47','#141f33','#2d4063','#51698f','#c2cbdb','#ffd0a3','#ff8f5c','#ffffff'],
+ art:()=>`<circle cx="950" cy="130" r="122" fill="#f2b98a" opacity=".5"/>`+saber(800,292,-24,'#eef6ff',215)+saber(1100,292,24,'#eef6ff',215)+`<path d="M812 300Q826 232 906 222H994Q1074 232 1088 300Z" fill="#59606c"/><path d="M906 222L950 300L994 222Z" fill="#8a3b33"/><path d="M928 190h44v36L950 244L928 226Z" fill="#b2602f"/>`+mir('<path d="M888 106C858 150 862 214 878 272Q900 288 914 264C902 214 906 164 912 124Z" fill="#f3f2ed"/><path d="M873 140L907 154V166L870 154ZM867 178L904 192V205L867 193ZM869 218L907 232L909 245L872 234ZM878 256L913 262Q908 274 902 279Z" fill="#40629f"/>')+`<path d="M950 82C930 66 906 52 894 10C864 46 862 98 888 130H1012C1038 98 1036 46 1006 10C994 52 970 66 950 82Z" fill="#f3f2ed"/>`+mir('<path d="M885 28L904 46L910 58L877 46ZM871 64L920 76L932 86L868 80ZM870 98L900 106L894 118L880 118Z" fill="#40629f"/>')+`<path d="M902 116Q950 88 998 116C1002 162 984 198 950 214C916 198 898 162 902 116Z" fill="#c9713c"/><path d="M976 104L998 116C1002 162 984 198 950 214Q990 170 976 104Z" fill="#ab5a2c"/><path d="M902 116Q950 88 998 116L996 124Q950 98 904 124Z" fill="#7b3a2a"/><path d="M950 104L961 122L950 138L939 122Z" fill="#f7efe4"/>`+mir('<path d="M910 136Q924 124 942 136L940 142Q924 134 911 143Z" fill="#f7efe4"/><path d="M910 168L934 176Q930 188 921 192Z" fill="#f7efe4"/><path d="M913 153Q926 142 940 154Q926 163 913 153Z" fill="#fff"/><circle cx="927" cy="153" r="5" fill="#2a63a8"/>')+`<path d="M944 176Q950 180 956 176" stroke="#7b3a20" stroke-width="3" fill="none"/><path d="M936 192Q950 186 964 192Q950 202 936 192Z" fill="#7d3527"/>`+land('M0 292Q600 278 1200 292','#1f2d47')},
+xwing:{n:'X-wing squadron',l:'Stay on target. The target is dinner.',sky:['#141d2b','#3c4c63'],c:['#1b2533','#111925','#2a3748','#4b5d73','#bfcad6','#ffcf9e','#ff7d66','#ff9a86'],
+ art:()=>stars(80)+`<circle cx="1050" cy="150" r="140" fill="#8a959f"/><path d="M1050 10A140 140 0 0 1 1050 290Q1130 230 1130 150T1050 10Z" fill="#66717c"/><path d="M911 142H1189V156H911Z" fill="#47525d"/><circle cx="1000" cy="84" r="36" fill="#6c7782"/><circle cx="1004" cy="88" r="28" fill="#596470"/><circle cx="1000" cy="84" r="5" fill="#a7f59a"/><g stroke="#76818c" stroke-width="3" fill="none"><path d="M926 200H1174M948 236H1152M1060 60H1156M1076 96H1178M940 180H1010M1090 182H1160"/></g>`+xwing(800,176,.95)+xwing(980,222,.52)+xwing(690,84,.42)+land('M0 290Q600 270 1200 290','#1b2533')},
+endor:{n:'Endor',l:'The forest moon is lovely this time of year.',sky:['#24472f','#b8a45e'],c:['#1d3322','#122418','#2b4932','#507458','#c1cfba','#f0cf86','#ff9d5c','#8cf08a'],
+ art:()=>`<g fill="#54713f">${[560,650,770,850,1085,1160].map((x,i)=>`<path d="M${x} 0h${26+i%3*10}l8 300h-${50+i%3*10}Z"/>`).join('')}</g><g fill="#2f4a2c"><path d="M600 0h46l12 300h-72ZM1112 0h54l12 300h-80ZM716 0h30l8 300h-48Z"/></g><path d="M646 118Q780 156 900 120" stroke="#5e4427" stroke-width="7" fill="none"/><path d="M700 82h72v44h-72Z" fill="#6d4c2b"/><path d="M688 86L736 48L784 86Z" fill="#9a7440"/><path d="M728 98h18v28h-18Z" fill="#ffd98a"/><g fill="#ffe59a">${[[590,170],[690,206],[820,70],[840,200],[1060,64],[1090,170],[1170,120]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}</g>`+mir('<circle cx="886" cy="88" r="25" fill="#7a5230"/><circle cx="886" cy="90" r="13" fill="#c69663"/>')+`<path d="M836 300Q842 214 950 206T1064 300Z" fill="#7a5230"/><path d="M864 146C862 92 900 62 950 62S1038 92 1036 146L1052 226Q1000 250 950 246T848 226Z" fill="#b5643a"/><path d="M990 72Q1034 96 1036 146L1052 226Q1024 240 996 244Q1020 160 990 72Z" fill="#93492a"/><path d="M890 150C890 112 916 98 950 98S1010 112 1010 150S988 214 950 214S890 188 890 150Z" fill="#8e6239"/><path d="M890 150l-9 8 11 4-6 11 13 1-3 12 13-3 1 12 12-7 6 11 10-9 12 9 10-9 11 9 6-12 12 6 1-12 12 2-3-12 13-2-7-10 11-6-10-7Z" fill="#8e6239"/><ellipse cx="950" cy="178" rx="25" ry="20" fill="#c69663"/>`+mir('<circle cx="924" cy="146" r="11" fill="#17110b"/><circle cx="920" cy="142" r="3.500" fill="#fff"/>')+`<path d="M938 166Q950 160 962 166L950 178Z" fill="#2b1b10"/><path d="M940 187Q950 193 960 187" stroke="#4c2f18" stroke-width="3" fill="none"/>`+land('M0 288Q600 268 1200 288','#1d3322')},
+vader:{n:'Darth Vader',l:'I find your lack of plans disturbing.',sky:['#1c0f14','#8f1f22'],c:['#23161a','#170d10','#382227','#6b4047','#d6c2c5','#ffb3a6','#ff5a4d','#ff3b30'],
+ art:()=>`<circle cx="950" cy="140" r="134" fill="#d23a30" opacity=".55"/>`+saber(1118,296,10,'#ff2d25',225)+`<path d="M758 300Q776 224 880 206H1020Q1124 224 1142 300Z" fill="#0b0a0d"/><path d="M880 206Q820 236 806 300H844Q856 240 900 214Z" fill="#25242b"/><path d="M950 22C884 22 860 76 856 130L832 210Q872 222 902 206H998Q1028 222 1068 210L1044 130C1040 76 1016 22 950 22Z" fill="#15141a"/><path d="M950 22C884 22 860 76 856 130L832 210Q846 215 858 215L874 132C878 82 900 44 950 22Z" fill="#3d3c47"/><path d="M944 24h12v84h-12Z" fill="#2b2a33"/><path d="M868 126Q908 98 950 112Q992 98 1032 126L1026 142Q986 122 950 134Q914 122 874 142Z" fill="#34333d"/><path d="M880 140Q914 124 950 134Q986 124 1020 140L1010 184L980 230H920L890 184Z" fill="#26252d"/>`+mir('<path d="M890 142Q922 130 940 152Q934 176 908 172Q893 164 890 142Z" fill="#050507"/><path d="M898 147Q915 141 927 151" stroke="#d2473d" stroke-width="3" fill="none"/><path d="M898 184L922 226" stroke="#777681" stroke-width="6"/>')+`<path d="M950 142L966 178H934Z" fill="#454450"/><path d="M950 176L984 224H916Z" fill="#0a0a0d"/><path d="M950 182V224M940 194V224M960 194V224M930 208V224M970 208V224" stroke="#777681" stroke-width="3"/><path d="M908 254h84v36h-84Z" fill="#2b2a33"/><path d="M916 262h16v8h-16ZM968 262h16v8h-16Z" fill="#e0433a"/><path d="M940 262h20v8h-20Z" fill="#7fb7e0"/><path d="M916 276h68v6h-68Z" fill="#777681"/>`+land('M0 292Q600 280 1200 292','#23161a')},
+wookiee:{n:'Life Day',l:'Red robes, warm lights, good company.',sky:['#2b2350','#a5484a'],c:['#33202c','#22141d','#4b303f','#7c5566','#dcc7cd','#ffd68f','#ff8a70','#ffc46b'],
+ art:()=>stars(50)+`<g>${[[600,150],[690,210],[770,90],[1130,80],[1160,200]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="20" fill="#ffcf7a" opacity=".3"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#ffe7b0"/>`).join('')}</g><path d="M800 300Q812 206 900 190H1000Q1088 206 1100 300Z" fill="#b8302f"/><path d="M1000 190Q1088 206 1100 300H1040Q1040 230 1000 190Z" fill="#8a1f25"/><path d="M950 22C900 20 876 58 874 104L858 150l13-3-13 34 17-7-8 32 19-12 0 27 19-19 8 26 17-22 20 26 20-26 17 22 8-26 19 19 0-27 19 12-8-32 17 7-13-34 13 3L1026 104C1024 58 1000 20 950 22Z" fill="#80512f"/><path d="M1000 38Q1026 62 1026 104l16 46-13-3 13 34-17-7 8 32-19-12 0 27-14-16Q1016 120 1000 38Z" fill="#60391f"/><path d="M950 26Q912 40 900 96L884 170M950 26Q988 40 1000 96L1014 168M938 34L920 92M962 34L980 92" stroke="#a87447" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M906 104Q950 82 994 104Q998 150 976 180H924Q902 150 906 104Z" fill="#a87447"/>`+mir('<path d="M910 106Q926 96 944 110" stroke="#60391f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="928" cy="120" r="7" fill="#fff"/><circle cx="929" cy="120" r="4.500" fill="#2d6fa8"/>')+`<path d="M934 138Q950 128 966 138L958 150H942Z" fill="#1d120c"/><path d="M928 164Q950 154 972 164Q950 176 928 164Z" fill="#3b1d14"/><circle cx="950" cy="258" r="38" fill="#ffcf7a" opacity=".35"/><circle cx="950" cy="258" r="24" fill="#fff0c4"/><path d="M912 270Q924 294 950 288Q976 294 988 270L994 292Q950 312 906 292Z" fill="#80512f"/>`+land('M0 294Q600 284 1200 294','#33202c')},
+mando:{n:'The Mandalorian',l:'This is the way to a good weekend.',sky:['#26414a','#c98f62'],c:['#1f3037','#142126','#2e464f','#54717b','#c0cdd0','#e8d3b0','#ff9660','#8fe3ea'],
+ art:()=>`<circle cx="1090" cy="90" r="46" fill="#ffdfae"/>`+land('M0 232Q300 180 640 220T1200 204','#8d6248')+land('M0 262Q340 226 720 254T1200 246','#5c4438')+`<path d="M770 300Q784 244 884 230H1016Q1116 244 1130 300Z" fill="#4b3a31"/><path d="M806 300Q808 254 880 240L900 300ZM1094 300Q1092 254 1020 240L1000 300Z" fill="#aab6bb"/><path d="M950 24C888 24 868 70 868 124L874 214Q880 232 906 242L922 246H978L994 242Q1020 232 1026 214L1032 124C1032 70 1012 24 950 24Z" fill="#bcc8cd"/><path d="M976 28Q1032 48 1032 124L1026 214Q1020 232 994 242L978 246Q1008 190 1004 124T976 28Z" fill="#87969d"/><path d="M898 48Q880 74 880 116H892Q894 76 912 44Z" fill="#edf3f5"/><path d="M868 106H1032V122H868Z" fill="#96a4ab"/><path d="M880 122H1020L1014 154L968 164V246H932V164L886 154Z" fill="#12181b"/><path d="M892 130H938L934 142L895 144Z" fill="#42545c"/><path d="M882 172L924 180V240L906 236Q886 228 884 214ZM1018 172L976 180V240L994 236Q1014 228 1016 214Z" fill="#a5b2b8" opacity=".7"/><path d="M856 120h16v54h-16ZM1028 120h16v54h-16Z" fill="#6d7b82"/>`+land('M0 292Q600 280 1200 292','#1f3037')}
+};
+const AUTO=['hoth','falcon','grogu','r2d2','sabers','suns','ahsoka','xwing','endor','vader','wookiee','mando'];
+const HOLY={'05-04':['Star Wars Day','May the 4th be with you both. Movie marathon, themed dinner or a saber duel in the yard.'],'05-21':['Empire anniversary','The Empire Strikes Back opened on this day in 1980.'],'05-25':['A New Hope anniversary','The first Star Wars film opened on this day in 1977.'],'11-17':['Life Day','The Wookiee holiday. Cook something big and light a few candles.']};
+const themeOf=m=>T[S.themes[m]?.k]?S.themes[m].k:AUTO[+m.slice(5)-1];
+let shown='';
+function dress(){const k=themeOf(ym),t=T[k];if(shown==k)return;shown=k;
+  ['bg','deep','lift','line','soft','sand','coral','saber'].forEach((n,i)=>document.documentElement.style.setProperty('--'+n,t.c[i]));
+  $('scene').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop offset=".1" stop-color="${t.sky[0]}"/><stop offset="1" stop-color="${t.sky[1]}"/></linearGradient></defs><path d="M0 0H1200V300H0Z" fill="url(#sky)"/>`+t.art();
+  document.querySelector('header').style.background=t.sky[0];document.querySelector('meta[name=theme-color]').content=t.sky[0];$('line').textContent=t.l}
+
+function toast(m){$('tmsg').textContent=m;const t=$('toast');if(t.matches(':popover-open'))t.hidePopover();t.showPopover();clearTimeout(tt);tt=setTimeout(()=>t.hidePopover(),6000)}
+function stretches(){let out=[],run=[];for(let i=0,s=today();i<120;i++,s=plus(s,1)){if(both(s))run.push(s);else{if(run.length>2)out.push(run);run=[]}}if(run.length>2)out.push(run);return out}
+function render(){
+  const c=cfg(),t=today(),ps=plans(),ok=true,ds=days(ym);
+  $('month').textContent=mname(ym);
+  $('ka').textContent=c.a+' works';$('kb').textContent=c.b+' works';
+  const lead=D(ds[0]).getDay();
+  const f=document.activeElement?.dataset?.d;
+  $('grid').innerHTML=ds.map((s,i)=>{const a=st('a',s),b=st('b',s),fr=a=='off'&&b=='off',hol=HOLY[s.slice(5)],p=ps.filter(x=>x.date==s);
+    const say=(n,x)=>n+(x=='work'?' works':x=='off'?' is free':' not entered');
+    return`<button data-d="${s}" class="${fr?'both ':''}${s==t?'today ':''}"${i?'':` style="grid-column:${lead+1}"`} aria-label="${esc(fmt(s,{weekday:'long',month:'long',day:'numeric'})+'. '+say(c.a,a)+', '+say(c.b,b)+(hol?'. '+hol[0]:'')+(p.length?'. Plans: '+p.map(x=>x.title).join(', '):''))}">${i+1}${hol?'<em>★</em>':''}${p.length?`<small>${esc(p[0].title)}${p.length>1?' +'+(p.length-1):''}</small>`:''}<span class="sab">${a=='work'?'<i class="a"></i>':''}${b=='work'?'<i class="b"></i>':b=='unknown'||a=='unknown'?'<i class="q"></i>':''}</span></button>`}).join('');
+  if(f)$('grid').querySelector(`[data-d="${f}"]`)?.focus();
+  const full=!!S.months[ym]?.b,mon=mname(ym,{month:'long'});
+  dress();
+  const sf=ds.filter(both),used=sf.filter(s=>ps.some(p=>p.date==s)).length;
+  $('used').textContent=!ok?'':full?`${used} of ${sf.length} shared free days have a plan.`:`Shared free days appear once ${c.b}’s shifts are in.`;
+  const str=stretches()[0];
+  $('note').textContent=!ok?'':!c.anchor?'The 7-day rotation isn’t set yet.':!full?`${c.b}’s shifts for ${mon} aren’t entered yet.`:str?`Clear for hyperspace: ${fmt(str[0])} to ${fmt(str.at(-1))} is ${str.length} shared days off in a row. Long enough for a trip.`:'';
+  const up=ps.filter(p=>!p.done&&p.date>=t);let nf='';for(let i=0,s=t;i<200&&!nf;i++,s=plus(s,1))if(both(s))nf=s;
+  if(ok)$('next').textContent=up[0]?`Next mission: ${up[0].title}, ${fmt(up[0].date)}.`:nf?`Your next day off together is ${fmt(nf,{weekday:'long',month:'long',day:'numeric'})}.`:'No shared days off yet.';
+  const li=(p,x='')=>`<li class="row"><span class="t"><b>${esc(p.title)}</b><span class="soft">${esc(fmt(p.date))}${p.time?', '+esc(clock(p.time)):''}${x}</span></span><button data-open="${esc(p.date)}">Open</button></li>`;
+  const late=ps.filter(p=>!p.done&&p.date<t);
+  $('soon').innerHTML=late.map(p=>li(p,'. Did it happen?')).join('')+up.slice(0,4).map(p=>li(p)).join('')||'<li class="soft">No plans yet.</li>';
+  const tot=total(),b=bal(),r=RANKS.findLastIndex(x=>tot>=x[0]),n=RANKS[r+1];
+  $('pts').textContent=b+(b==1?' point':' points');
+  $('blade').style.width=(n?Math.max(3,(tot-RANKS[r][0])/(n[0]-RANKS[r][0])*100):100)+'%';
+  $('rank').textContent=n?`${RANKS[r][1]} team. ${n[0]-tot} more earned to reach ${n[1]}.`:'Grand Master team. The highest rank there is.';
+  $('ideas').innerHTML=list('ideas').sort((x,y)=>(y.at||0)-(x.at||0)).map(i=>`<li class="row"><span class="t"><b>${esc(i.title)}</b><span class="soft">${kind(i.kind)[0]}, ${kind(i.kind)[1]} points</span></span></li>`).join('')||'<li class="soft">Your list is empty.</li>';
+  $('rews').innerHTML=(list('rewards').sort((x,y)=>x.cost-y.cost).map(w=>`<li class="row"><span class="t"><b>${esc(w.title)}</b><span class="soft">${esc(w.cost)} points${b<w.cost?', '+(w.cost-b)+' to go':', ready to claim'}</span></span></li>`).join('')||'<li class="soft">No rewards yet.</li>')+list('claims').sort((x,y)=>y.at-x.at).map(w=>`<li class="row"><span class="t"><b>${esc(w.title)}</b><span class="soft">Claimed for ${esc(w.cost)} points</span></span></li>`).join('');
+  $('log').innerHTML=ps.filter(p=>p.done).reverse().map(p=>li(p,`. ${worth(p)} points${rate(p.id,'a')&&rate(p.id,'b')?'':', rate it for 10 more'}`)).join('')||'<li class="soft">Dates you complete are kept here.</li>';
+  if($('dday').open)dayBody();
+}
+function dayBody(){
+  const c=cfg(),key=document.activeElement?.dataset?.k;
+  $('dtitle').textContent=fmt(day,{weekday:'long',month:'long',day:'numeric'});
+  $('dbody').innerHTML=(HOLY[day.slice(5)]?`<p style="margin-top:12px"><b>${HOLY[day.slice(5)][0]}.</b> ${HOLY[day.slice(5)][1]}</p>`:'')+'<ul>'+`<li class="row"><span class="t">${['a','b'].map(w=>{const x=st(w,day);return`<span style="display:block"><b style="display:inline">${esc(c[w])}</b>: ${x=='work'?'working':x=='off'?'free':'not entered'}</span>`}).join('')}</span></li>`+plans().filter(p=>p.date==day).map(p=>{const id=esc(p.id);return`<li><b>${esc(p.title)}</b><p class="soft">${p.time?esc(clock(p.time))+'. ':''}${kind(p.kind)[0]}, ${p.done?worth(p)+' points earned':kind(p.kind)[1]+' points'}</p>${p.notes?`<p style="white-space:pre-wrap">${esc(p.notes)}</p>`:''}${p.done?['a','b'].filter(w=>rate(p.id,w)).map(w=>`<p>${esc(c[w])} rated it ${rate(p.id,w)} of 5</p>`).join(''):''}</li>`}).join('')+'</ul>';
+  if(key)$('dbody').querySelector(`[data-k="${key}"]`)?.focus();
+}
+const openDay=s=>{day=s;dayBody();if(!$('dday').open)$('dday').showModal()};
+const nextOpen=()=>{for(let i=0,s=today();i<200;i++,s=plus(s,1))if(both(s)&&!plans().some(p=>p.date==s))return s;return''};
+const go=m=>{ym=m;moved=true;render()};
+
+$('dow').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span>${x}</span>`).join('');
+$('prev').onclick=()=>go(shift(ym,-1));$('fwd').onclick=()=>go(shift(ym,1));$('now').onclick=()=>go(today().slice(0,7));
+$('lucky').onclick=()=>{const a=list('ideas');if(!a.length)return toast('There are no ideas on the list yet.');const i=a[Math.random()*a.length|0],d=nextOpen();toast(i.title+(d?', maybe on '+fmt(d)+'?':'.'))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('close'in d)b.closest('dialog').close();else if(d.d||d.open)openDay(d.d||d.open)});
+
+// The calendar is stored encrypted (AES-256-GCM). The key is the part of the private link after #,
+// which browsers never send to the server.
+const good=k=>/^[\w-]{43}$/.test(k),bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const saved=v=>{try{return v?localStorage.setItem('twin-suns-key',v):localStorage.getItem('twin-suns-key')||''}catch{return''}};
+let key='',last='',opened=false;
+const ask=m=>{$('gate').hidden=false;document.body.classList.add('locked');$('ginfo').textContent=m;$('gfields').hidden=false};
+async function load(){
+  let text;
+  try{const q=await fetch('calendar.enc?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;text=(await q.text()).trim()}
+  catch{if(opened)toast('Couldn’t check for updates. Showing the last version loaded.');else $('ginfo').textContent='Couldn’t load the calendar. Check your connection, then reopen the page.';return}
+  if(text==last)return;
+  let j;
+  try{const raw=bytes(text),k=await crypto.subtle.importKey('raw',bytes(key),'AES-GCM',false,['decrypt']);
+    j=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12))))}
+  catch{return ask('This link doesn’t open the calendar. Paste the latest private link.')}
+  last=text;saved(key);for(const c of COLS)S[c]=j.data[c]||{};
+  $('stamp').textContent=j.updated?'Updated '+new Date(j.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':'';
+  if(!moved){moved=true;ym=today().slice(0,7);const n=shift(ym,1);if(!S.months[ym]?.b&&S.months[n]?.b)ym=n}
+  opened=true;$('gate').hidden=true;document.body.classList.remove('locked');render();
+}
+function start(){const k=location.hash.slice(1);key=good(k)?k:saved();
+  if(good(key))load();else ask('Open this page from your private link, or paste the link here.')}
+$('gform').onsubmit=e=>{e.preventDefault();const k=$('gkey').value.trim().split('#').pop();if(!good(k)){$('gmsg').textContent='That isn’t a full private link.';return}$('gmsg').textContent='';key=k;last='';load()};
+addEventListener('hashchange',()=>{last='';start()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opened)load()});
+ym=today().slice(0,7);start();
+}
+</script>
+</body></html>
