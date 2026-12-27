@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Twin Suns">
+<meta name="version" content="13">
 <meta name="referrer" content="no-referrer">
 <link rel="apple-touch-icon" href="icon-helmet-180.png">
 <link rel="icon" href="icon-helmet-192.png">
@@ -78,7 +79,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}#toast{bottom:calc(20px + env(sa
 .locked{overflow:hidden}.locked>:not(#gate):not(script){visibility:hidden}[hidden]{display:none!important}
 .user{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0}
 /* plan titles wrap inside the day box so they stay readable on phones */
-#grid button{padding-inline:2px;padding-bottom:15px}#grid small{width:100%;margin-top:3px;padding:2px 1px;border-radius:5px;font-size:clamp(11px,1.7vw,14px);line-height:1.15;font-weight:600;overflow:visible;white-space:normal;overflow-wrap:break-word;hyphens:auto}
+#grid button{padding-inline:2px;padding-bottom:15px}#grid small{width:100%;margin-top:3px;padding:2px 1px;border-radius:5px;font-size:clamp(11px,1.7vw,14px);line-height:1.15;font-weight:600;overflow:visible;white-space:normal}
+@media(max-width:700px){#dow,#grid{margin-inline:-11px;gap:3px}#grid small{border-radius:4px;padding-inline:0}}
 </style></head><body class="locked">
 <div id="gate"><form id="gform"><h1>Twin Suns</h1><p id="ginfo">Opening…</p>
 <div id="gfields" hidden><label for="gkey">Private link</label><input id="gkey" autocomplete="off" autocapitalize="off" spellcheck="false" required>
@@ -179,6 +181,8 @@ function dress(){const k=themeOf(ym),t=T[k];if(shown==k)return;shown=k;
 
 function toast(m){$('tmsg').textContent=m;const t=$('toast');if(t.matches(':popover-open'))t.hidePopover();t.showPopover();clearTimeout(tt);tt=setTimeout(()=>t.hidePopover(),6000)}
 function stretches(){let out=[],run=[];for(let i=0,s=today();i<120;i++,s=plus(s,1)){if(both(s))run.push(s);else{if(run.length>2)out.push(run);run=[]}}if(run.length>2)out.push(run);return out}
+// Shrink a plan title until its longest word fits the day box.
+function fit(){for(const e of document.querySelectorAll('#grid small')){e.style.overflowWrap='normal';let n=13;e.style.fontSize=n+'px';while(e.scrollWidth>e.clientWidth&&n>9)e.style.fontSize=(n-=.5)+'px';if(e.scrollWidth>e.clientWidth)e.style.overflowWrap='anywhere'}}
 function render(){
   const c=cfg(),t=today(),ps=plans(),ok=true,ds=days(ym);
   $('month').textContent=mname(ym);
@@ -188,6 +192,7 @@ function render(){
   $('grid').innerHTML=ds.map((s,i)=>{const a=st('a',s),b=st('b',s),fr=a=='off'&&b=='off',hol=HOLY[s.slice(5)],p=ps.filter(x=>x.date==s);
     const say=(n,x)=>n+(x=='work'?' works':x=='off'?' is free':' not entered');
     return`<button data-d="${s}" class="${fr?'both ':''}${s==t?'today ':''}"${i?'':` style="grid-column:${lead+1}"`} aria-label="${esc(fmt(s,{weekday:'long',month:'long',day:'numeric'})+'. '+say(c.a,a)+', '+say(c.b,b)+(hol?'. '+hol[0]:'')+(p.length?'. Plans: '+p.map(x=>x.title).join(', '):''))}">${i+1}${hol?'<em>★</em>':''}${p.length?`<small>${esc(p[0].title)}${p.length>1?' +'+(p.length-1):''}</small>`:''}<span class="sab">${a=='work'?'<i class="a"></i>':''}${b=='work'?'<i class="b"></i>':b=='unknown'||a=='unknown'?'<i class="q"></i>':''}</span></button>`}).join('');
+  fit();
   if(f)$('grid').querySelector(`[data-d="${f}"]`)?.focus();
   const full=!!S.months[ym]?.b,mon=mname(ym,{month:'long'});
   dress();
@@ -240,13 +245,17 @@ async function load(){
   last=text;saved(key);for(const c of COLS)S[c]=j.data[c]||{};
   $('stamp').textContent=j.updated?'Updated '+new Date(j.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':'';
   if(!moved){moved=true;ym=today().slice(0,7);const n=shift(ym,1);if(!S.months[ym]?.b&&S.months[n]?.b)ym=n}
-  opened=true;$('gate').hidden=true;document.body.classList.remove('locked');render();
+  opened=true;$('gate').hidden=true;document.body.classList.remove('locked');render();document.fonts?.ready.then(fit);
 }
 function start(){const k=location.hash.slice(1);key=good(k)?k:saved();
   if(good(key))load();else ask('Open this page from your private link, or paste the link here.')}
 $('gform').onsubmit=e=>{e.preventDefault();const k=$('gkey').value.trim().split('#').pop();if(!good(k)){$('gmsg').textContent='That isn’t a full private link.';return}$('gmsg').textContent='';key=k;last='';load()};
 addEventListener('hashchange',()=>{last='';start()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opened)load()});
+// Pick up a newer design by itself. Bump the version meta tag whenever this file changes.
+const mine=document.querySelector('meta[name=version]').content;
+async function renew(){try{const t=await(await fetch('./',{cache:'reload'})).text(),v=t.match(/name="version" content="(\d+)"/)?.[1];if(v&&+v>+mine&&sessionStorage.getItem('renewed')!=v){sessionStorage.setItem('renewed',v);location.reload()}}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opened){load();renew()}});
+addEventListener('resize',fit);renew();
 ym=today().slice(0,7);start();
 }
 </script>
