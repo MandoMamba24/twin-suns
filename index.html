@@ -91,7 +91,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}#toast{bottom:calc(20px + env(sa
 <div class="row key"><span><i class="s"></i>Both free</span><span><i class="a"></i><span id="ka"></span></span><span><i class="b"></i><span id="kb"></span></span><span><i class="q"></i>Shifts not entered</span></div>
 <p id="note"></p>
 </main><aside>
-<section><h2>Team points</h2><p class="big" id="pts">0</p><div class="blade"><i id="blade" style="width:0"></i></div><p id="rank" class="soft"></p><p class="soft" style="margin-top:8px">Going out 20, somewhere new 30. Add 10 when you both rate it.</p></section>
+<section><h2>Team points</h2><p class="big" id="pts">0</p><div class="blade"><i id="blade" style="width:0"></i></div><p id="rank" class="soft"></p><p class="soft" style="margin-top:8px">Going out 20, somewhere new 30.</p></section>
 <section><h2>This month</h2><p id="used" style="margin-top:8px"></p></section>
 <section><h2>Coming up</h2><ul id="soon"></ul></section>
 <p class="soft" id="stamp"></p>
@@ -127,7 +127,7 @@ const both=s=>st('a',s)=='off'&&st('b',s)=='off';
 const byDate=(x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||''));
 const plans=()=>list('plans').filter(p=>/^\d{4}-\d\d-\d\d$/.test(p.date)).sort(byDate);
 const rate=(id,w)=>S.ratings[id+'-'+w]?.stars||0;
-const worth=p=>kind(p.kind)[1]+(rate(p.id,'a')&&rate(p.id,'b')?10:0);
+const worth=p=>kind(p.kind)[1];
 const days=m=>{const[y,n]=m.split('-');return Array.from({length:new Date(+y,+n,0).getDate()},(_,i)=>m+'-'+pad(i+1))};
 const shift=(m,n)=>iso(new Date(+m.slice(0,4),+m.slice(5)-1+n,1)).slice(0,7);
 const mname=(m,o={month:'long',year:'numeric'})=>fmt(m+'-01',o);
@@ -206,7 +206,7 @@ function render(){
   $('rank').textContent=n?`${RANKS[r][1]} team. ${n[0]-tot} more earned to reach ${n[1]}.`:'Grand Master team. The highest rank there is.';
   $('ideas').innerHTML=list('ideas').sort((x,y)=>(y.at||0)-(x.at||0)).map(i=>`<li class="row"><span class="t"><b>${esc(i.title)}</b><span class="soft">${kind(i.kind)[0]}, ${kind(i.kind)[1]} points</span></span></li>`).join('')||'<li class="soft">Your list is empty.</li>';
   $('rews').innerHTML=(list('rewards').sort((x,y)=>x.cost-y.cost).map(w=>`<li class="row"><span class="t"><b>${esc(w.title)}</b><span class="soft">${esc(w.cost)} points${b<w.cost?', '+(w.cost-b)+' to go':', ready to claim'}</span></span></li>`).join('')||'<li class="soft">No rewards yet.</li>')+list('claims').sort((x,y)=>y.at-x.at).map(w=>`<li class="row"><span class="t"><b>${esc(w.title)}</b><span class="soft">Claimed for ${esc(w.cost)} points</span></span></li>`).join('');
-  $('log').innerHTML=ps.filter(p=>p.done).reverse().map(p=>li(p,`. ${worth(p)} points${rate(p.id,'a')&&rate(p.id,'b')?'':', rate it for 10 more'}`)).join('')||'<li class="soft">Dates you complete are kept here.</li>';
+  $('log').innerHTML=ps.filter(p=>p.done).reverse().map(p=>li(p,`. ${worth(p)} points`)).join('')||'<li class="soft">Dates you complete are kept here.</li>';
   if($('dday').open)dayBody();
 }
 function dayBody(){
