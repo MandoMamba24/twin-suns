@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Twin Suns">
 <meta name="referrer" content="no-referrer">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-mando-180.png">
+<link rel="icon" href="icon-mando-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0f2a30;--deep:#0a1f24;--lift:#1a3d44;--line:#35606a;--ink:#f7ead6;--soft:#b9cbc6;--sand:#f3c98b;--dark:#23180f;--coral:#ff8462;--a:#62b6ff;--b:#6fe08a;--saber:#62b6ff}
@@ -168,7 +168,7 @@ wookiee:{n:'Life Day',l:'Red robes, warm lights, good company.',sky:['#2b2350','
 mando:{n:'The Mandalorian',l:'This is the way to a good weekend.',sky:['#26414a','#c98f62'],c:['#1f3037','#142126','#2e464f','#54717b','#c0cdd0','#e8d3b0','#ff9660','#8fe3ea'],
  art:()=>`<circle cx="1090" cy="90" r="46" fill="#ffdfae"/>`+land('M0 232Q300 180 640 220T1200 204','#8d6248')+land('M0 262Q340 226 720 254T1200 246','#5c4438')+`<path d="M770 300Q784 244 884 230H1016Q1116 244 1130 300Z" fill="#4b3a31"/><path d="M806 300Q808 254 880 240L900 300ZM1094 300Q1092 254 1020 240L1000 300Z" fill="#aab6bb"/><path d="M950 24C888 24 868 70 868 124L874 214Q880 232 906 242L922 246H978L994 242Q1020 232 1026 214L1032 124C1032 70 1012 24 950 24Z" fill="#bcc8cd"/><path d="M976 28Q1032 48 1032 124L1026 214Q1020 232 994 242L978 246Q1008 190 1004 124T976 28Z" fill="#87969d"/><path d="M898 48Q880 74 880 116H892Q894 76 912 44Z" fill="#edf3f5"/><path d="M868 106H1032V122H868Z" fill="#96a4ab"/><path d="M880 122H1020L1014 154L968 164V246H932V164L886 154Z" fill="#12181b"/><path d="M892 130H938L934 142L895 144Z" fill="#42545c"/><path d="M882 172L924 180V240L906 236Q886 228 884 214ZM1018 172L976 180V240L994 236Q1014 228 1016 214Z" fill="#a5b2b8" opacity=".7"/><path d="M856 120h16v54h-16ZM1028 120h16v54h-16Z" fill="#6d7b82"/>`+land('M0 292Q600 280 1200 292','#1f3037')}
 };
-const AUTO=['hoth','falcon','grogu','r2d2','sabers','suns','ahsoka','xwing','endor','vader','wookiee','mando'];
+const AUTO=['hoth','mando','grogu','r2d2','sabers','suns','ahsoka','xwing','endor','vader','wookiee','falcon'];
 const HOLY={'05-04':['Star Wars Day','May the 4th be with you both. Movie marathon, themed dinner or a saber duel in the yard.'],'05-21':['Empire anniversary','The Empire Strikes Back opened on this day in 1980.'],'05-25':['A New Hope anniversary','The first Star Wars film opened on this day in 1977.'],'11-17':['Life Day','The Wookiee holiday. Cook something big and light a few candles.']};
 const themeOf=m=>T[S.themes[m]?.k]?S.themes[m].k:AUTO[+m.slice(5)-1];
 let shown='';
