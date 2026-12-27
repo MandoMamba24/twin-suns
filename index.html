@@ -97,7 +97,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}#toast{bottom:calc(20px + env(sa
 <p class="soft" id="stamp"></p>
 </aside></div>
 <div class="band"><div class="wrap cols">
-<section><div class="row"><h2>Date ideas</h2><button id="lucky" class="push">Surprise us</button></div>
+<section><div class="row"><h2>Date ideas</h2></div>
 <ul id="ideas"></ul></section>
 <section><h2>Rewards</h2>
 <ul id="rews"></ul></section>
@@ -216,12 +216,10 @@ function dayBody(){
   if(key)$('dbody').querySelector(`[data-k="${key}"]`)?.focus();
 }
 const openDay=s=>{day=s;dayBody();if(!$('dday').open)$('dday').showModal()};
-const nextOpen=()=>{for(let i=0,s=today();i<200;i++,s=plus(s,1))if(both(s)&&!plans().some(p=>p.date==s))return s;return''};
 const go=m=>{ym=m;moved=true;render()};
 
 $('dow').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span>${x}</span>`).join('');
 $('prev').onclick=()=>go(shift(ym,-1));$('fwd').onclick=()=>go(shift(ym,1));$('now').onclick=()=>go(today().slice(0,7));
-$('lucky').onclick=()=>{const a=list('ideas');if(!a.length)return toast('There are no ideas on the list yet.');const i=a[Math.random()*a.length|0],d=nextOpen();toast(i.title+(d?', maybe on '+fmt(d)+'?':'.'))};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('close'in d)b.closest('dialog').close();else if(d.d||d.open)openDay(d.d||d.open)});
 
